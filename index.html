@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1c100b">
+  <meta name="robots" content="noindex,nofollow">
+  <title>La Tricone – Ristorante &amp; Pizzeria in Heppenheim</title>
+  <meta name="description" content="Unabhängiger Website-Entwurf für La Tricone in Heppenheim mit interaktiver Speisekarte, Merkliste und Öffnungszeiten.">
+  <meta property="og:title" content="La Tricone · Heppenheim">
+  <meta property="og:description" content="Entwurf für ein italienisches Restaurant mit interaktiver Speisekarte.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://devmxlx.github.io/la-tricone/assets/margherita.webp">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="menu-data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.6"/><path d="M7.5 2.8v4M16.5 2.8v4M3 10h18"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M2 5c3-1.6 7-1.6 10 .8 3-2.4 7-2.4 10-.8v14.6c-3-1.6-7-1.6-10 .7-3-2.3-7-2.3-10-.7zM12 5.8v14.5"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M20.85 5.6a5.45 5.45 0 0 0-7.7 0L12 6.75 10.85 5.6a5.45 5.45 0 0 0-7.7 7.7L12 21.5l8.85-8.2a5.45 5.45 0 0 0 0-7.7Z"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="7.5"/><path d="m16 16 5.5 5.5"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M19.6 10.2c0 5-7.6 12.1-7.6 12.1S4.4 15.2 4.4 10.2a7.6 7.6 0 1 1 15.2 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path d="M6.5 3c.9 0 1.1.3 1.4 1.1l1.5 4c.2.6.1 1.2-.5 1.7L7.5 11c1.5 2.8 2.9 4.2 5.5 5.5l1.2-1.4c.5-.6 1.1-.7 1.7-.5l4 1.5c.8.3 1.1.5 1.1 1.4v2.3c0 1-.7 1.6-1.6 1.6C10 21.4 2.6 14 2.6 4.6c0-.9.6-1.6 1.6-1.6Z"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M2 7.5h20m-20 9h20"/></symbol>
+  </svg>
+  <a class="skip" href="#speisekarte">Zur Speisekarte</a>
+  <header id="mast">
+    <div class="top wrap">
+      <a class="logo" href="#start" aria-label="La Tricone, Startseite"><img src="assets/logo.webp" alt="La Tricone" width="690" height="230"></a>
+      <nav id="nav" aria-label="Hauptnavigation">
+        <a href="#start" aria-current="location">Start</a>
+        <a href="#speisekarte">Speisekarte</a>
+        <a href="#restaurant">Restaurant</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="pill outline" data-reserve><svg class="icon"><use href="#cal"/></svg><span>Tisch reservieren</span></button>
+        <button class="mobile-toggle icon-btn" aria-controls="nav" aria-expanded="false" aria-label="Menü öffnen"><svg class="icon"><use href="#menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="start" aria-label="La Tricone" aria-roledescription="Bildergalerie">
+      <div class="backdrops" aria-hidden="true">
+        <picture class="slide active">
+          <source media="(max-aspect-ratio: 4/5)" srcset="assets/phone.webp">
+          <img src="assets/margherita.webp" width="1672" height="941" alt="" fetchpriority="high">
+        </picture>
+        <picture class="slide"><img src="assets/pasta.webp" width="1672" height="941" alt="" fetchpriority="low"></picture>
+        <picture class="slide"><img src="assets/tiramisu.webp" width="1672" height="941" alt="" fetchpriority="low"></picture>
+      </div>
+      <div class="wrap hero">
+        <div class="intro">
+          <h1><em>La</em> Tricone</h1>
+          <p>Italienische Küche im Herzen von Heppenheim.</p>
+          <a class="pill light" href="#speisekarte"><svg class="icon"><use href="#book"/></svg>Speisekarte ansehen</a>
+        </div>
+        <div class="slider-controls">
+          <button class="round previous" aria-label="Vorheriges Bild"><svg class="icon"><use href="#chevron"/></svg></button>
+          <button class="round next" aria-label="Nächstes Bild"><svg class="icon"><use href="#chevron"/></svg></button>
+          <div class="lines" role="group" aria-label="Bild auswählen">
+            <button aria-label="Pizza Margherita" aria-pressed="true"></button>
+            <button aria-label="Spaghetti alle Vongole" aria-pressed="false"></button>
+            <button aria-label="Tiramisù" aria-pressed="false"></button>
+          </div>
+        </div>
+        <div class="annotation" aria-live="polite" aria-atomic="true">
+          <span>Pizza Margherita</span>
+          <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 73C31 66 64 43 70 5M54 19Q64 12 70 4Q70 12 73 25"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+    <section id="speisekarte" class="wrap menu-section" aria-labelledby="menu-title">
+      <div class="menu-head">
+        <h2 id="menu-title">Speisekarte</h2>
+        <div class="menu-tools">
+          <button id="search-toggle" class="icon-btn" aria-label="Speisekarte durchsuchen" title="Suchen" aria-controls="search-area" aria-expanded="false"><svg class="icon"><use href="#search"/></svg></button>
+          <button id="favorites" class="icon-btn" aria-label="Merkliste anzeigen" aria-pressed="false" title="Merkliste"><svg class="icon"><use href="#heart"/></svg><span hidden></span></button>
+        </div>
+      </div>
+      <div id="search-area" hidden>
+        <svg class="icon"><use href="#search"/></svg>
+        <input type="search" id="query" placeholder="Gericht, Zutat oder Nummer suchen" aria-label="Gericht, Zutat oder Nummer in allen Kategorien suchen" autocomplete="off">
+        <button class="icon-btn" aria-label="Suche schließen"><svg class="icon"><use href="#close"/></svg></button>
+      </div>
+      <div class="categories" aria-label="Kategorien" role="group"></div>
+      <div id="menu-state" hidden><span></span><button class="underlined">Zur Speisekarte</button></div>
+      <div id="menu-body">
+        <figure><img id="menu-photo" src="assets/pizza.webp" width="960" height="1200" loading="lazy" alt="Pizza Margherita"></figure>
+        <div class="list-area">
+          <div class="sr" id="menu-live" role="status"></div>
+          <ul id="dishes"></ul>
+          <div id="empty" hidden><h3></h3><p></p><button class="pill dark"></button></div>
+          <button id="more" class="pill" hidden aria-controls="dishes" aria-expanded="false"><span></span><svg class="icon"><use href="#chevron"/></svg></button>
+          <p class="fineprint" id="sides" hidden>Zu den Fleischgerichten gibt es zwei Beilagen zur Wahl. Dazu gehören Nudeln, Pommes frites und Salat.</p>
+          <p class="fineprint">Die Preise dienen zur Orientierung. Es gilt die Karte im Restaurant. Bei Fragen zu Allergenen und Zusatzstoffen hilft unser Team vor Ort.</p>
+        </div>
+      </div>
+      <noscript>Für die interaktive Speisekarte aktiviere bitte JavaScript. Unsere aktuelle Karte erhältst du auch direkt im Restaurant.</noscript>
+    </section>
+    <section id="restaurant" class="wrap story" aria-labelledby="about-title">
+      <div>
+        <h2 id="about-title"><em>Bei</em> Beni</h2>
+        <p>Eine Bruschetta zum Teilen, dann die Pizza Heppenheim mit Peperoniwurst oder Tagliatelle mit Pilzen und Shrimps. Und für den letzten Löffel Tiramisù ist meistens noch Platz.</p>
+        <p>Bei schönem Wetter decken wir auch draußen auf unserer Terrasse. Sonntags sind wir schon zum Mittagessen für euch da.</p>
+        <button class="pill dark" data-reserve><svg class="icon"><use href="#cal"/></svg>Tisch reservieren</button>
+      </div>
+      <img src="assets/dough.webp" width="1250" height="833" loading="lazy" alt="Die Hände eines Pizzabäckers formen den Teigrand auf einer bemehlten Arbeitsfläche">
+    </section>
+  </main>
+  <footer id="kontakt">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div>
+          <h2>Kontakt</h2>
+          <address>Darmstädter Straße 69<br>64646 Heppenheim<br><a class="underlined" href="tel:+4962527957617">Tel. 06252 7957617</a></address>
+          <a class="pill outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=La%20Tricone%2C%20Darmst%C3%A4dter%20Stra%C3%9Fe%2069%2C%2064646%20Heppenheim%2C%20Deutschland" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#pin"/></svg>Route planen</a>
+        </div>
+        <div>
+          <h2>Öffnungszeiten</h2>
+          <dl>
+            <div><dt>Montag</dt><dd>Ruhetag</dd></div>
+            <div><dt>Dienstag – Samstag</dt><dd>17:30 – 23:00 Uhr</dd></div>
+            <div><dt>Sonntag</dt><dd>11:30 – 14:30 Uhr<br>17:30 – 23:00 Uhr</dd></div>
+          </dl>
+          <p>Warme Küche bis 22 Uhr.</p>
+        </div>
+      </div>
+      <div class="end">
+        <a class="logo" href="#start" aria-label="Zurück zum Start"><img src="assets/logo.webp" width="690" height="230" alt="La Tricone"></a>
+        <span></span><button data-info="credits">Über diese Seite</button><button data-info="privacy">Datenschutz</button>
+      </div>
+    </div>
+  </footer>
+  <dialog id="reservation" aria-labelledby="reservation-title">
+    <button class="icon-btn dismiss" aria-label="Schließen"><svg class="icon"><use href="#close"/></svg></button>
+    <h2 id="reservation-title">Tisch reservieren</h2>
+    <p>Dies ist eine Demo. Der Anruf verbindet dich direkt mit La Tricone. Wähle deinen Wunschtermin als Notiz für das Gespräch.</p>
+    <div class="booking-fields">
+      <label>Datum<input type="date" id="date" required></label>
+      <label>Uhrzeit<span class="select"><select id="time" aria-describedby="schedule-note"></select><svg class="icon"><use href="#chevron"/></svg></span></label>
+      <div class="guests"><span>Personen</span><div>
+        <button class="icon-btn" aria-label="Eine Person weniger" id="less"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+        <output id="party">2</output>
+        <button class="icon-btn" aria-label="Eine Person mehr" id="plus"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+      </div></div>
+    </div>
+    <p id="schedule-note" role="status"></p>
+    <a class="pill dark call" href="tel:+4962527957617"><svg class="icon"><use href="#phone"/></svg>06252 7957617 anrufen</a>
+    <p class="fineprint">Erst nach Zusage am Telefon ist dein Tisch reserviert. Deine Auswahl wird nicht übermittelt.</p>
+  </dialog>
+  <dialog id="info" aria-labelledby="info-title">
+    <button class="icon-btn dismiss" aria-label="Schließen"><svg class="icon"><use href="#close"/></svg></button>
+    <h2 id="info-title"></h2>
+    <div id="credits" hidden>
+      <p>Dieser unabhängige Designentwurf zeigt das Ristorante La Tricone „bei Beni“ in Heppenheim. Er ist keine offizielle Website des Restaurants.</p>
+      <p>Kontakt und Öffnungszeiten stammen aus der <a class="underlined" href="https://baz-medien.de/epaper/723_130626.pdf?m4742=#page=6" target="_blank" rel="noopener noreferrer">Restaurantanzeige vom Juni 2026</a>. Die Speisenauswahl und Preise basieren auf älteren Fotos der Karte bei <a class="underlined" href="https://de.restaurantguru.com/Ristorante-La-Tricone-bei-Beni-Heppenheim/menu" target="_blank" rel="noopener noreferrer">Restaurant Guru</a> und <a class="underlined" href="https://speisekarte.menu/restaurants/heppenheim/la-tricone/menu" target="_blank" rel="noopener noreferrer">Speisekarte.menu</a>.</p>
+      <p>Die Bildmotive und das Logo wurden für diesen Entwurf mit KI gestaltet. Die tatsächlichen Gerichte und Räumlichkeiten können abweichen.</p>
+    </div>
+    <div id="privacy" hidden>
+      <p>Diese Seite speichert die Nummern deiner gemerkten Gerichte lokal in deinem Browser. Um die Liste zu leeren, entferne die Herzen oder lösche die Websitedaten.</p>
+      <p>Deine Suche und die Angaben zum Tisch bleiben auf dem Gerät. Die Seite verwendet keine eigenen Analyse- oder Werbedienste. Beim Onlineabruf verarbeitet der Hostingdienst technische Verbindungsdaten.</p>
+      <p>Beim Antippen der Telefonnummer öffnet sich die Telefonfunktion. „Route planen“ öffnet Google Maps mit der Restaurantadresse. Für externe Seiten gelten die Datenschutzbestimmungen des jeweiligen Anbieters.</p>
+    </div>
+  </dialog>
+</body>
+</html>
